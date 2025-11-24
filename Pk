@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login / Create Account / Logout</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            width: 350px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        h2 {
+            margin-top: 0;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .link {
+            text-align: center;
+            margin-top: 10px;
+        }
+        a {
+            color: #007bff;
+            cursor: pointer;
+        }
+        #logoutSection {
+            display: none;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="authContainer">
+        <h2 id="formTitle">Login</h2>
+
+        <div id="loginForm">
+            <input type="text" placeholder="Email" id="loginEmail">
+            <input type="password" placeholder="Password" id="loginPassword">
+            <button onclick="login()">Log In</button>
+            <div class="link">Don't have an account? <a onclick="showCreateAccount()">Create Account</a></div>
+        </div>
+
+        <div id="createForm" style="display:none;">
+            <input type="text" placeholder="Email" id="createEmail">
+            <input type="password" placeholder="Password" id="createPassword">
+            <button onclick="createAccount()">Create Account</button>
+            <div class="link">Already have an account? <a onclick="showLogin()">Log In</a></div>
+        </div>
+
+        <div id="logoutSection">
+            <h2>Welcome!</h2>
+            <button onclick="logout()">Log Out</button>
+        </div>
+    </div>
+
+<script>
+    function showCreateAccount() {
+        document.getElementById('loginForm').style.display = 'none';
+        document.getElementById('createForm').style.display = 'block';
+        document.getElementById('formTitle').textContent = 'Create Account';
+    }
+
+    function showLogin() {
+        document.getElementById('loginForm').style.display = 'block';
+        document.getElementById('createForm').style.display = 'none';
+        document.getElementById('formTitle').textContent = 'Login';
+    }
+
+    function login() {
+        document.getElementById('authContainer').innerHTML = document.getElementById('logoutSection').outerHTML;
+        document.getElementById('logoutSection').style.display = 'block';
+    }
+
+    function createAccount() {
+        alert('Account created! Now log in.');
+        showLogin();
+    }
+
+    function logout() {
+        location.reload();
+    }
+</script>
+</body>
+</html>
